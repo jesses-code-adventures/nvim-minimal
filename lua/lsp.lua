@@ -150,8 +150,6 @@ vim.lsp.handlers[methods.client_registerCapability] = function(err, res, ctx)
 	return register_capability(err, res, ctx)
 end
 
-local lspconfig = require("lspconfig")
-
 vim.lsp.config("lua_ls", {
 	settings = {
 		Lua = {

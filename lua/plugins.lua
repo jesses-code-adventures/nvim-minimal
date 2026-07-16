@@ -66,6 +66,18 @@ register_templ_parser()
 
 require("nvim-treesitter").setup()
 
+local parsers = { "go", "gomod", "gosum", "gowork", "templ" }
+local installed_parsers = require("nvim-treesitter.config").get_installed("parsers")
+local parsers_to_install = vim.tbl_filter(function(parser)
+	return not vim.tbl_contains(installed_parsers, parser)
+end, parsers)
+
+if #parsers_to_install > 0 and vim.fn.executable("tree-sitter") == 0 then
+	vim.notify("tree-sitter CLI is required to install Treesitter parsers: brew install tree-sitter-cli", vim.log.levels.WARN)
+elseif #parsers_to_install > 0 then
+	require("nvim-treesitter").install(parsers_to_install):wait(300000)
+end
+
 vim.api.nvim_create_autocmd('User', {
 	pattern = 'TSUpdate',
 	callback = register_templ_parser,
