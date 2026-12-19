@@ -60,9 +60,9 @@ end, { desc = 'Open Diffview against index', nargs = 0 })
 
 local function github_diff_highlights()
 	local highlights = {
-		DiffAdd = { bg = "#1f3d2a", fg = "#b7dfb9" },
+		DiffAdd = { bg = "#0c1c13", fg = "#d0ead2" },
 		DiffChange = { bg = "#3a2f1f" },
-		DiffDelete = { bg = "#4a2528", fg = "#e8b9b7" },
+		DiffDelete = { bg = "#261214", fg = "#f0d0ce" },
 		DiffText = { bg = "#5a4724", fg = "#eadca6" },
 		Folded = { bg = "#161b22", fg = "#8b949e" },
 		FoldColumn = { bg = "#0d1117", fg = "#8b949e" },
@@ -78,15 +78,15 @@ local function github_diff_highlights()
 		DiffviewFilePanelPath = { fg = "#8b949e" },
 		DiffviewFilePanelInsertions = { fg = "#87a987" },
 		DiffviewFilePanelDeletions = { fg = "#bf8f8f" },
-		DiffviewDiffAdd = { bg = "#1f3d2a", fg = "#b7dfb9" },
+		DiffviewDiffAdd = { bg = "#0c1c13", fg = "#d0ead2" },
 		DiffviewDiffChange = { bg = "#3a2f1f" },
-		DiffviewDiffChangeAdd = { bg = "#1f3d2a", fg = "#b7dfb9" },
-		DiffviewDiffChangeDelete = { bg = "#4a2528", fg = "#e8b9b7" },
+		DiffviewDiffChangeAdd = { bg = "#0c1c13", fg = "#d0ead2" },
+		DiffviewDiffChangeDelete = { bg = "#261214", fg = "#f0d0ce" },
 		DiffviewDiffText = { bg = "#5a4724", fg = "#eadca6" },
-		DiffviewDiffTextAdd = { bg = "#2d5a3a", fg = "#e6f4e8" },
-		DiffviewDiffTextDelete = { bg = "#6b3036", fg = "#f4e1e1" },
-		DiffviewDiffAddAsDelete = { bg = "#4a2528", fg = "#e8b9b7" },
-		DiffviewDiffDelete = { bg = "#4a2528", fg = "#e8b9b7" },
+		DiffviewDiffTextAdd = { bg = "#12301e", fg = "#f2faf3" },
+		DiffviewDiffTextDelete = { bg = "#401b20", fg = "#fff2f2" },
+		DiffviewDiffAddAsDelete = { bg = "#261214", fg = "#f0d0ce" },
+		DiffviewDiffDelete = { bg = "#261214", fg = "#f0d0ce" },
 		DiffviewDiffDeleteDim = { bg = "NONE", fg = "NONE" },
 	}
 
