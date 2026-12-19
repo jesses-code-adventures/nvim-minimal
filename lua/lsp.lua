@@ -150,6 +150,13 @@ vim.lsp.handlers[methods.client_registerCapability] = function(err, res, ctx)
 	return register_capability(err, res, ctx)
 end
 
+vim.lsp.config("csharp_ls", {
+	cmd = { vim.fn.expand("~/.dotnet/tools/csharp-ls") },
+	get_language_id = function()
+		return "csharp"
+	end,
+})
+
 vim.lsp.config("lua_ls", {
 	settings = {
 		Lua = {
@@ -178,8 +185,27 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
+-- Resolve the server executable so the Vue plugin follows its npm installation.
+local vue_language_server_path = vim.fn.fnamemodify(
+	vim.fn.resolve(vim.fn.exepath("vue-language-server")), ":h:h"
+)
+
 vim.lsp.config("vtsls", {
 	filetypes = { "typescript", "typescriptreact", "vue", "javascript", "javascriptreact" },
+	settings = {
+		vtsls = {
+			tsserver = {
+				globalPlugins = {
+					{
+						name = "@vue/typescript-plugin",
+						location = vue_language_server_path,
+						languages = { "vue" },
+						configNamespace = "typescript",
+					},
+				},
+			},
+		},
+	},
 })
 
 vim.lsp.config("html", {
@@ -226,4 +252,4 @@ vim.lsp.config("tailwindcss", {
     end,
 })
 
-vim.lsp.enable({ "lua_ls", "ruff", "gopls", "templ", "html", "tailwindcss", "prismals", "clangd", "ty", "rust_analyzer" }) -- note: pyright currently disabled in favour of ty
+vim.lsp.enable({ "lua_ls", "ruff", "gopls", "templ", "html", "tailwindcss", "prismals", "clangd", "csharp_ls", "ty", "rust_analyzer", "svelte", "vtsls", "vue_ls" }) -- note: pyright currently disabled in favour of ty

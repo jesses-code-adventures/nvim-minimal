@@ -12,7 +12,10 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-	pattern = { 'go', 'lua', 'templ', 'prisma', 'javascript', 'css', 'markdown', 'markdown_inline' },
+	pattern = {
+		'c', 'cpp', 'cs', 'go', 'lua', 'templ', 'prisma', 'javascript', 'javascriptreact',
+		'typescript', 'typescriptreact', 'vue', 'svelte', 'css', 'markdown', 'markdown_inline',
+	},
 	callback = function()
 		pcall(vim.treesitter.start)
 	end,

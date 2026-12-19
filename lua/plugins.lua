@@ -25,9 +25,17 @@ require("dotenv").setup({
 	overrides = { ".env", ".local.env", ".env.local", ".local.mine.env", ".env.mine" },
 })
 require("oil").setup({ view_options = { show_hidden = true } })
+local image_previews = {}
+for _, ext in ipairs(require("image_preview").extensions) do
+	image_previews[ext] = require("image_preview").command("{file}")
+end
+for _, ext in ipairs(require("font_preview").extensions) do
+	image_previews[ext] = require("font_preview").command("{file}")
+end
 require("fzf-lua").setup({
 	previewers = {
 		builtin = {
+			extensions = image_previews,
 			treesitter = {
 				disabled = { "markdown" },
 			},
@@ -68,6 +76,8 @@ end
 register_templ_parser()
 
 require("nvim-treesitter").setup()
+-- Include C/C++, C#, and the languages embedded in Vue single-file components.
+require("nvim-treesitter").install({ "c", "cpp", "c_sharp", "javascript", "typescript", "tsx", "vue", "html", "css" })
 
 vim.api.nvim_create_autocmd('User', {
 	pattern = 'TSUpdate',

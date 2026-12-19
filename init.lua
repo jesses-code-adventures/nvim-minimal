@@ -28,6 +28,9 @@ vim.opt.completeopt = { "menuone", "noselect" }
 
 require("utils")
 require("autocmds")
+require("image_preview").setup()
+require("font_preview").setup()
+require("audio_preview").setup()
 require("diagnostics")
 require("plugins")
 require("lsp")
@@ -35,7 +38,9 @@ require("plugin_dev")
 require("diff")
 require("custom_commands")
 
+g.PaperColor_Theme_Options = { theme = { default = { transparent_background = 1 } } }
 vim.cmd("colorscheme PaperColor")
+vim.cmd("hi Normal guibg=NONE ctermbg=NONE")
 vim.cmd("hi statusline guibg=NONE")
 vim.cmd("hi StatusLineNC guibg=NONE")
 
